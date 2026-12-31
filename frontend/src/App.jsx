@@ -5,7 +5,7 @@ import "./App.css";
 
  
 // const API = "https://jwt-student-app.onrender.com/api";
-const API = "https://jwt-student-app2-b6yi.onrender.com";
+const API = "https://jwt-student-app2-b6yi.onrender.com/api";
  
 function App() {
     const [error, setError] = useState("");
