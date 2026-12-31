@@ -118,6 +118,18 @@ app.post("/api/students", verifyToken, (req, res) => {
             message: "Name and course are required"
         });
     }
+
+    const isDuplicate = students.some(
+  (s) =>
+    s.name.trim().toLowerCase() === name.trim().toLowerCase() &&
+    s.course.trim().toLowerCase() === course.trim().toLowerCase()
+);
+
+if (isDuplicate) {
+  return res.status(409).json({
+    message: "Duplicate element found"
+  });
+}
  
     const newStudent = {
         id: Date.now(),

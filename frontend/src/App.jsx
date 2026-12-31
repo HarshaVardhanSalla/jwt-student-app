@@ -1,11 +1,14 @@
 import React, { useState } from "react";
 import axios from "axios";
 import "./App.css";
+
+
  
 // const API = "https://jwt-student-app.onrender.com/api";
 const API = "http://localhost:5000/api";
  
 function App() {
+    const [error, setError] = useState("");
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [token, setToken] = useState(
@@ -64,6 +67,7 @@ function App() {
     // Add a student
     const addStudent = async (e) => {
         e.preventDefault();
+        setError("");
  
         try {
             await axios.post(
@@ -81,7 +85,7 @@ function App() {
             setMessage("Student added successfully!");
             await fetchStudents();
         } catch (error) {
-            setMessage(
+            alert(
                 error.response?.data?.message ||
                 "Unable to add student"
             );
@@ -119,6 +123,7 @@ function App() {
  
     return (
         <div className="container">
+
             <h1>Secure Student Management</h1>
             <p className="message">{message}</p>
  
